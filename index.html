@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Ariadne（阿丽在哪）隐私政策 | Privacy Policy</title>
+  <style>
+    /* 零外部依赖：零 JS / 零 CDN / 零 Web 字体 / 固定浅色自包含 */
+    :root {
+      --bg: #ffffff;
+      --fg: #1a1a1a;
+      --dim: #555555;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --code-bg: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg); color: var(--fg);
+      line-height: 1.7; font-size: 16px;
+    }
+    .container { max-width: 720px; margin: 0 auto; padding: 48px 20px; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 32px; }
+    h1 { font-size: 28px; margin: 0 0 8px; line-height: 1.3; }
+    h2 { font-size: 20px; margin: 32px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+    h3 { font-size: 17px; margin: 20px 0 8px; }
+    p { margin: 8px 0; color: var(--fg); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 20px; font-size: 14px; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--code-bg); font-weight: 600; }
+    tr:nth-child(even) td { background: #fafbfc; }
+    ul, ol { margin: 8px 0 12px 24px; }
+    li { margin: 4px 0; }
+    .meta { color: var(--dim); font-size: 14px; }
+    .lang-switch { text-align: right; font-size: 14px; margin-bottom: 20px; }
+    .lang-switch button {
+      background: transparent; border: 1px solid var(--border); padding: 4px 12px;
+      border-radius: 6px; cursor: pointer; margin-left: 8px; font-size: 14px;
+    }
+    .lang-switch button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .section-en { display: none; }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px;
+      background: rgba(37, 99, 235, 0.1); color: var(--accent); margin-right: 4px;
+    }
+    footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--dim); font-size: 14px; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0d1117; --fg: #e6edf3; --dim: #8b949e; --border: #30363d; --code-bg: #161b22; }
+      tr:nth-child(even) td { background: #161b22; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="lang-switch">
+      <button id="zh-btn" class="active" onclick="document.documentElement.lang='zh-CN'; document.querySelectorAll('.section-en, .section-zh').forEach(el => el.style.display = el.classList.contains('section-zh') ? 'block' : 'none'); document.getElementById('zh-btn').classList.add('active'); document.getElementById('en-btn').classList.remove('active');">中文</button>
+      <button id="en-btn" onclick="document.documentElement.lang='en'; document.querySelectorAll('.section-en, .section-zh').forEach(el => el.style.display = el.classList.contains('section-en') ? 'block' : 'none'); document.getElementById('en-btn').classList.add('active'); document.getElementById('zh-btn').classList.remove('active');">English</button>
+    </div>
+
+    <!-- ========== 中文版 ========== -->
+    <header class="section-zh">
+      <h1>Ariadne（阿丽在哪）隐私政策</h1>
+      <p class="meta">版本 1.0 · 生效日期：2026-12-01</p>
+    </header>
+    <header class="section-en" style="display:none;">
+      <h1>Ariadne Privacy Policy</h1>
+      <p class="meta">Version 1.0 · Effective Date: 2026-12-01</p>
+    </header>
+
+    <!-- 单一用途声明 -->
+    <section class="section-zh">
+      <h2>1. 单一用途声明</h2>
+      <p>Ariadne（阿丽在哪）是一款 Chrome 浏览器扩展，唯一用途是帮助用户保存、整理和管理个人浏览时发现的知识线索（文本摘录、网页、图片）。所有数据在用户设备本地存储，AI 功能需用户主动触发。</p>
+    </section>
+    <section class="section-en" style="display:none;">
+      <h2>1. Single Purpose</h2>
+      <p>Ariadne is a Chrome extension whose sole purpose is to help users save, organize, and manage personal knowledge clues (text selections, web pages, images) discovered during browsing. All data is stored locally on the user's device, and AI features require explicit user action to trigger.</p>
+    </section>
+
+    <!-- Local First -->
+    <section class="section-zh">
+      <h2>2. Local First — 数据本地优先存储</h2>
+      <p>Ariadne 遵循"本地优先"原则，所有用户数据存储在您的设备上，不上传任何 Ariadne 服务器：</p>
+      <ul>
+        <li>卡片、摘录、图片、标签、导出记录 → Chrome 扩展 IndexedDB（Dexie.js）</li>
+        <li>应用设置（默认档位、面板位置、主题、快捷键偏好等） → Chrome storage.local</li>
+        <li>AI 服务凭据（API Key）→ 经 AES-GCM 256 加密后存储在 IndexedDB，仅 Service Worker 内可解密，不出 SW</li>
+      </ul>
+      <p class="meta">我们不使用 chrome.storage.sync，不会将任何数据同步到您的 Google 账户。</p>
+    </section>
+    <section class="section-en" style="display:none;">
+      <h2>2. Local-First Data Storage</h2>
+      <p>Ariadne follows a "local first" principle. All user data stays on your device and is never uploaded to any Ariadne server:</p>
+      <ul>
+        <li>Cards, captures, images, tags, exports → Chrome extension IndexedDB (Dexie.js)</li>
+        <li>Settings (default tier, panel position, theme, shortcut preferences, etc.) → Chrome storage.local</li>
+        <li>AI service credentials (API Key) → AES-GCM 256 encrypted in IndexedDB; decryption only happens inside the Service Worker and never leaves it</li>
+      </ul>
+      <p class="meta">We do not use chrome.storage.sync. No data is synced to your Google account.</p>
+    </section>
+
+    <!-- AI 出境披露 -->
+    <section class="section-zh">
+      <h2>3. AI 请求披露</h2>
+      <p>当您主动使用以下 AI 功能时，相关数据将从您的浏览器<strong>直接</strong>发送至您自行配置的 AI 服务商官方域名——<strong>不经任何 Ariadne 中转服务器</strong>：</p>
+      <ul>
+        <li><span class="badge">Smart 智能整理</span> 自动分类、打标签、生成摘要（~200–800 tokens）</li>
+        <li><span class="badge">Deep 深度分析</span> 生成思维导图、综合报告、卡片关联建议（~1500–5000 tokens）</li>
+        <li><span class="badge">摘录升级</span> 已有摘录从 Quick 升级为 Smart/Deep</li>
+        <li><span class="badge">重新 AI 整理</span> 手动触发卡片综合整理</li>
+      </ul>
+      <p><strong>默认 AI 服务商</strong>：DeepSeek（<code>https://api.deepseek.com</code>）。您也可在设置中配置自定义 Provider Base URL（V1 仅 DeepSeek 与自定义 OpenAI 兼容端点生效，其他服务商将在后续版本开放）。</p>
+      <p><strong>API Key 安全</strong>：API Key 以 AES-GCM 256 加密后存储在本地 IndexedDB，仅在 Service Worker 内使用，绝不写入日志、发送给任何第三方、或离开您的浏览器进程。</p>
+      <p class="meta">您的 AI 服务商可能有自己的隐私政策。建议您在使用前阅读所选服务商的隐私条款。</p>
+    </section>
+    <section class="section-en" style="display:none;">
+      <h2>3. AI Request Disclosure</h2>
+      <p>When you actively trigger AI features, relevant data is sent <strong>directly</strong> from your browser to the official domain of the AI service provider you configured — <strong>never through any Ariadne relay server</strong>:</p>
+      <ul>
+        <li><span class="badge">Smart</span> auto-categorize, tag, and summarize (~200–800 tokens)</li>
+        <li><span class="badge">Deep</span> mind-map, synthesized report, and card-relations suggestion (~1500–5000 tokens)</li>
+        <li><span class="badge">Upgrade</span> promote an existing Quick capture to Smart/Deep</li>
+        <li><span class="badge">Resynthesize</span> manually trigger a full card resynthesis</li>
+      </ul>
+      <p><strong>Default provider</strong>: DeepSeek (<code>https://api.deepseek.com</code>). You may also configure a custom Provider Base URL in settings (V1 supports only DeepSeek and custom OpenAI-compatible endpoints; other providers will open in later releases).</p>
+      <p><strong>API Key security</strong>: Keys are encrypted with AES-GCM 256, stored locally in IndexedDB, and decrypted only inside the Service Worker. They are never logged, never sent to any third party, and never leave your browser process.</p>
+      <p class="meta">Your AI service provider may have its own privacy policy. We recommend reviewing it before use.</p>
+    </section>
+
+    <!-- 数据披露矩阵 -->
+    <section class="section-zh">
+      <h2>4. 数据披露矩阵</h2>
+      <p>下表列出 Ariadne 可能涉及的六类数据及其流向（V1 口径）：</p>
+      <table>
+        <thead>
+          <tr><th>数据类别</th><th>本地存储</th><th>发送至 AI 服务商</th><th>发送至 Ariadne 服务器</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>选中/采集的文本内容</td><td>✅</td><td>⚠️ 仅用户主动触发 Smart/Deep/Synthesize 时</td><td>❌ 永不</td></tr>
+          <tr><td>网页 URL / 页面标题 / 网站名</td><td>✅</td><td>⚠️ 同上（随文本一并发送）</td><td>❌ 永不</td></tr>
+          <tr><td>AI 服务商 API Key</td><td>✅（AES-GCM 加密）</td><td>⚠️ 每次请求以 Authorization: Bearer 方式发送给所选服务商</td><td>❌ 永不</td></tr>
+          <tr><td>本地保存的图片</td><td>✅</td><td>❌ V1 固定 Quick 档，不入 AI 队列、不发送</td><td>❌ 永不</td></tr>
+          <tr><td>使用统计 / 遥测</td><td>❌ 无遥测代码</td><td>❌</td><td>❌ 从未实现</td></tr>
+          <tr><td>账户信息（用户名/邮箱/密码）</td><td>❌ 无账号系统</td><td>❌</td><td>❌ 从未实现</td></tr>
+        </tbody>
+      </table>
+      <p class="meta">⚠️ 标记：仅在用户主动触发 Smart/Deep/Synthesize/Upgrade 时才发生；<strong>用户主动、可取消、可预览</strong>。</p>
+    </section>
+    <section class="section-en" style="display:none;">
+      <h2>4. Data Disclosure Matrix</h2>
+      <p>The table below lists six categories of data Ariadne may process and where they flow (V1):</p>
+      <table>
+        <thead>
+          <tr><th>Data Category</th><th>Local Storage</th><th>Sent to AI Provider</th><th>Sent to Ariadne Server</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Selected/captured text content</td><td>Yes</td><td>⚠️ Only when user actively triggers Smart/Deep/Synthesize</td><td>No — never</td></tr>
+          <tr><td>Web page URL / title / site name</td><td>Yes</td><td>⚠️ Same as above (sent with text)</td><td>No — never</td></tr>
+          <tr><td>AI provider API Key</td><td>Yes (AES-GCM encrypted)</td><td>⚠️ Sent to your chosen provider as Authorization: Bearer</td><td>No — never</td></tr>
+          <tr><td>Locally saved images</td><td>Yes</td><td>No — V1 fixed to Quick tier, never in the AI queue</td><td>No — never</td></tr>
+          <tr><td>Usage statistics / telemetry</td><td>No — no telemetry code</td><td>No</td><td>No — never implemented</td></tr>
+          <tr><td>Account info (username/email/password)</td><td>No — no account system</td><td>No</td><td>No — never implemented</td></tr>
+        </tbody>
+      </table>
+      <p class="meta">⚠️ Mark: only occurs when the user actively triggers Smart/Deep/Synthesize/Upgrade — always user-initiated, cancelable, and previewable.</p>
+    </section>
+
+    <!-- 无遥测 + 无账号 -->
+    <section class="section-zh">
+      <h2>5. 无遥测 + 无账号系统</h2>
+      <p>Ariadne 不包含任何形式的遥测（analytics / telemetry / sentry / gtag / mixpanel 等）。您的使用行为不会被上传到任何服务器。</p>
+      <p>Ariadne 没有账号系统——无需注册、无需登录、不保存任何用户名或密码。扩展的核心功能在离线状态下依然完整可用。</p>
+    </section>
+    <section class="section-en" style="display:none;">
+      <h2>5. No Telemetry + No Account System</h2>
+      <p>Ariadne contains no form of telemetry (analytics, telemetry, sentry, gtag, mixpanel, etc.). Your usage behavior is never uploaded to any server.</p>
+      <p>Ariadne has no account system — no sign-up, no sign-in, no username or password. The core features of the extension work fully offline.</p>
+    </section>
+
+    <!-- 权限用途表 -->
+    <section class="section-zh">
+      <h2>6. 浏览器权限用途说明</h2>
+      <p>Ariadne 请求的每一项浏览器权限都服务于明确的功能用途：</p>
+      <table>
+        <thead>
+          <tr><th>权限</th><th>用途说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>storage</code></td><td>保存应用设置与本地状态镜像（ADR-010 双轨）；AI 凭据的 AES-GCM 密钥派生盐值也持久化于此处。</td></tr>
+          <tr><td><code>activeTab</code></td><td>用户点击浮动按钮、触发快捷键或右键菜单时，读取当前激活标签页的 URL/标题用于保存。<strong>仅在用户主动触发时生效</strong>。</td></tr>
+          <tr><td><code>scripting</code></td><td>向网页内容注入采集 UI（浮动按钮、面板、右键保存入口的监听）。未触发采集的页面不会被注入。</td></tr>
+          <tr><td><code>sidePanel</code></td><td>打开右侧面板，展示已保存卡片与 AI 整理结果。</td></tr>
+          <tr><td><code>contextMenus</code></td><td>在 Chrome 右键菜单中注册"保存整页""保存图片到 Ariadne"入口。</td></tr>
+          <tr><td><code>alarms</code></td><td>Service Worker 后台调度：AI 队列唤醒、回收站定期清理、队列恢复。</td></tr>
+          <tr><td><code>downloads</code></td><td>将图片写入本地下载目录（用户通过"导出至下载文件夹"触发）。</td></tr>
+          <tr><td><code>notifications</code></td><td>启动提醒、待处理 AI 任务通知。<strong>首次运行时需用户显式批准</strong>（Chrome MV3 要求）。</td></tr>
+          <tr><td><code>&lt;all_urls&gt;</code>（host_permissions）</td><td>核心功能：支持用户在任意网页上保存摘录与整页。</td></tr>
+        </tbody>
+      </table>
+      <p class="meta">Ariadne <strong>永不</strong> 在您不知情的情况下访问任意 URL；<strong>永不</strong> 为任何非采集目的请求页面。</p>
+    </section>
+    <section class="section-en" style="display:none;">
+      <h2>6. Browser Permissions</h2>
+      <p>Every permission Ariadne requests serves a specific, documented purpose:</p>
+      <table>
+        <thead>
+          <tr><th>Permission</th><th>Use</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>storage</code></td><td>Persist settings and local state mirror (ADR-010 dual track); also stores the AES-GCM key-derivation salt for AI credentials.</td></tr>
+          <tr><td><code>activeTab</code></td><td>Read URL/title of the active tab when the user clicks the bubble, a shortcut, or a context menu. <strong>Only fires on user-initiated actions</strong>.</td></tr>
+          <tr><td><code>scripting</code></td><td>Inject collection UI into web pages (floating bubble, side panel listeners, context-menu listeners). No injection happens on pages the user never triggers.</td></tr>
+          <tr><td><code>sidePanel</code></td><td>Open the right-side panel that shows saved cards and AI results.</td></tr>
+          <tr><td><code>contextMenus</code></td><td>Register "Save Full Page" and "Save Image to Ariadne" entries in Chrome's right-click menu.</td></tr>
+          <tr><td><code>alarms</code></td><td>Service Worker background scheduling: AI queue wake-up, recycle purge, queue recovery.</td></tr>
+          <tr><td><code>downloads</code></td><td>Write images to the local downloads directory via the user-triggered "Export to Downloads Folder" flow.</td></tr>
+          <tr><td><code>notifications</code></td><td>Startup reminders and pending AI-task notifications. <strong>Requires explicit user approval on first run</strong> (Chrome MV3 requirement).</td></tr>
+          <tr><td><code>&lt;all_urls&gt;</code> (host_permissions)</td><td>Core feature: allow saving selections and full pages on any website.</td></tr>
+        </tbody>
+      </table>
+      <p class="meta">Ariadne <strong>never</strong> silently visits URLs; <strong>never</strong> requests pages for any non-collection purpose.</p>
+    </section>
+
+    <!-- 反馈与联系 -->
+    <section class="section-zh">
+      <h2>7. 反馈与联系</h2>
+      <p>遇到问题或有改进建议？欢迎通过以下方式联系我们：</p>
+      <ul>
+        <li><strong>反馈 Issues</strong>：<a href="https://github.com/<OWNER>/ariadne-feedback/issues" target="_blank" rel="noopener">https://github.com/&lt;OWNER&gt;/ariadne-feedback/issues</a>（需 GitHub 账号）</li>
+        <li><strong>备用邮箱</strong>：<a href="mailto:ariadne.support@outlook.com">ariadne.support@outlook.com</a>（具名英文别名，防垃圾）</li>
+      </ul>
+      <p class="meta">第三方链接说明：以上 Issues 与邮箱均为外部第三方平台，数据由对应平台按其隐私政策处理。</p>
+    </section>
+    <section class="section-en" style="display:none;">
+      <h2>7. Feedback & Contact</h2>
+      <p>Found an issue or have suggestions? Reach us at:</p>
+      <ul>
+        <li><strong>Feedback Issues</strong>: <a href="https://github.com/<OWNER>/ariadne-feedback/issues" target="_blank" rel="noopener">https://github.com/&lt;OWNER&gt;/ariadne-feedback/issues</a> (GitHub account required)</li>
+        <li><strong>Fallback email</strong>: <a href="mailto:ariadne.support@outlook.com">ariadne.support@outlook.com</a></li>
+      </ul>
+      <p class="meta">Third-party links: the Issues form and email service are operated by third parties; data sent to them is handled under their respective privacy policies.</p>
+    </section>
+
+    <!-- 生效日期 + 版本号 + 变更通知 + 用户权利 -->
+    <section class="section-zh">
+      <h2>8. 版本与变更</h2>
+      <p><strong>版本</strong>：Ariadne v1.0 · 隐私政策 v1.0</p>
+      <p><strong>生效日期</strong>：2026-12-01</p>
+      <p><strong>变更通知方式</strong>：隐私政策任何实质性变更将通过扩展启动提醒（下次打开 Ariadne 时）告知。</p>
+      <p><strong>您的权利</strong>：</p>
+      <ul>
+        <li><strong>全量导出</strong>：所有卡片、摘录、设置可通过扩展"设置 → 导出/导入"一键导出为 JSON（M31 实现）。</li>
+        <li><strong>全量删除</strong>：在 Chrome `chrome://extensions/` 中点击 Ariadne 的"移除"即可清空本地存储。</li>
+        <li><strong>禁用 AI</strong>：随时在设置中清除 API Key，扩展将停止发送任何 AI 请求。</li>
+      </ul>
+    </section>
+    <section class="section-en" style="display:none;">
+      <h2>8. Version & Changes</h2>
+      <p><strong>Extension version</strong>: Ariadne v1.0 · Privacy Policy v1.0</p>
+      <p><strong>Effective date</strong>: 2026-12-01</p>
+      <p><strong>Change notification</strong>: Any material change to this policy will be announced via the extension's startup reminder the next time you open Ariadne.</p>
+      <p><strong>Your rights</strong>:</p>
+      <ul>
+        <li><strong>Export all data</strong>: All cards, captures, and settings can be exported as JSON from Settings → Export / Import (M31).</li>
+        <li><strong>Delete all data</strong>: Remove Ariadne from your extension list at <code>chrome://extensions/</code> to wipe all local storage.</li>
+        <li><strong>Disable AI</strong>: Clear your API Key at any time in Settings to stop all AI outbound requests.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p class="meta">Ariadne v1.0 · Privacy Policy v1.0 · Generated 2026-12-01 · Robots noindex</p>
+      <p class="meta">本地优先 · BYOK · 不经中转 · 无遥测 · 无账号</p>
+    </footer>
+  </div>
+</body>
+</html>
