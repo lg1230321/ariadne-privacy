@@ -192,9 +192,7 @@
         </thead>
         <tbody>
           <tr><td><code>storage</code></td><td>保存应用设置与本地状态镜像（ADR-010 双轨）；AI 凭据的 AES-GCM 密钥派生盐值也持久化于此处。</td></tr>
-          <tr><td><code>activeTab</code></td><td>用户点击浮动按钮、触发快捷键或右键菜单时，读取当前激活标签页的 URL/标题用于保存。<strong>仅在用户主动触发时生效</strong>。</td></tr>
-          <tr><td><code>scripting</code></td><td>向网页内容注入采集 UI（浮动按钮、面板、右键保存入口的监听）。未触发采集的页面不会被注入。</td></tr>
-          <tr><td><code>sidePanel</code></td><td>打开右侧面板，展示已保存卡片与 AI 整理结果。</td></tr>
+          <tr><td><code>sidePanel</code></td><td>提供知识库侧栏页面，展示已保存的卡片与 AI 整理结果；同时关闭「点击工具栏自动打开侧栏」的默认联动。</td></tr>
           <tr><td><code>contextMenus</code></td><td>在 Chrome 右键菜单中注册"保存整页""保存图片到 Ariadne"入口。</td></tr>
           <tr><td><code>alarms</code></td><td>Service Worker 后台调度：AI 队列唤醒、回收站定期清理、队列恢复。</td></tr>
           <tr><td><code>downloads</code></td><td>将图片写入本地下载目录（用户通过"导出至下载文件夹"触发）。</td></tr>
@@ -213,9 +211,7 @@
         </thead>
         <tbody>
           <tr><td><code>storage</code></td><td>Persist settings and local state mirror (ADR-010 dual track); also stores the AES-GCM key-derivation salt for AI credentials.</td></tr>
-          <tr><td><code>activeTab</code></td><td>Read URL/title of the active tab when the user clicks the bubble, a shortcut, or a context menu. <strong>Only fires on user-initiated actions</strong>.</td></tr>
-          <tr><td><code>scripting</code></td><td>Inject collection UI into web pages (floating bubble, side panel listeners, context-menu listeners). No injection happens on pages the user never triggers.</td></tr>
-          <tr><td><code>sidePanel</code></td><td>Open the right-side panel that shows saved cards and AI results.</td></tr>
+          <tr><td><code>sidePanel</code></td><td>Provides the side-panel page for the knowledge library (saved cards and AI results); disables the default behavior of opening the side panel when the toolbar icon is clicked.</td></tr>
           <tr><td><code>contextMenus</code></td><td>Register "Save Full Page" and "Save Image to Ariadne" entries in Chrome's right-click menu.</td></tr>
           <tr><td><code>alarms</code></td><td>Service Worker background scheduling: AI queue wake-up, recycle purge, queue recovery.</td></tr>
           <tr><td><code>downloads</code></td><td>Write images to the local downloads directory via the user-triggered "Export to Downloads Folder" flow.</td></tr>
