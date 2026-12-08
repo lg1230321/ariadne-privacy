@@ -114,7 +114,7 @@
         <li><span class="badge">摘录升级</span> 已有摘录从 Quick 升级为 Smart/Deep</li>
         <li><span class="badge">重新 AI 整理</span> 手动触发卡片综合整理</li>
       </ul>
-      <p><strong>默认 AI 服务商</strong>：DeepSeek（<code>https://api.deepseek.com</code>）。您也可在设置中配置自定义 Provider Base URL（V1 仅 DeepSeek 与自定义 OpenAI 兼容端点生效，其他服务商将在后续版本开放）。</p>
+      <p><strong>AI 服务商</strong>：AI 整理固定使用 DeepSeek（<code>https://api.deepseek.com</code>）；其他服务商将在后续版本开放。</p>
       <p><strong>API Key 安全</strong>：API Key 以 AES-GCM 256 加密后存储在本地 IndexedDB，仅在 Service Worker 内使用，绝不写入日志、发送给任何第三方、或离开您的浏览器进程。</p>
       <p class="meta">您的 AI 服务商可能有自己的隐私政策。建议您在使用前阅读所选服务商的隐私条款。</p>
     </section>
@@ -127,7 +127,7 @@
         <li><span class="badge">Upgrade</span> promote an existing Quick capture to Smart/Deep</li>
         <li><span class="badge">Resynthesize</span> manually trigger a full card resynthesis</li>
       </ul>
-      <p><strong>Default provider</strong>: DeepSeek (<code>https://api.deepseek.com</code>). You may also configure a custom Provider Base URL in settings (V1 supports only DeepSeek and custom OpenAI-compatible endpoints; other providers will open in later releases).</p>
+      <p><strong>AI provider</strong>: AI processing uses DeepSeek (<code>https://api.deepseek.com</code>) exclusively; other providers will open in later releases.</p>
       <p><strong>API Key security</strong>: Keys are encrypted with AES-GCM 256, stored locally in IndexedDB, and decrypted only inside the Service Worker. They are never logged, never sent to any third party, and never leave your browser process.</p>
       <p class="meta">Your AI service provider may have its own privacy policy. We recommend reviewing it before use.</p>
     </section>
@@ -191,12 +191,12 @@
           <tr><th>权限</th><th>用途说明</th></tr>
         </thead>
         <tbody>
-          <tr><td><code>storage</code></td><td>保存应用设置与本地状态镜像（ADR-010 双轨）；AI 凭据的 AES-GCM 密钥派生盐值也持久化于此处。</td></tr>
+          <tr><td><code>storage</code></td><td>保存应用设置与本地状态镜像；AI 凭据的 AES-GCM 密钥派生盐值也持久化于此处。</td></tr>
           <tr><td><code>sidePanel</code></td><td>提供知识库侧栏页面，展示已保存的卡片与 AI 整理结果；同时关闭「点击工具栏自动打开侧栏」的默认联动。</td></tr>
           <tr><td><code>contextMenus</code></td><td>在 Chrome 右键菜单中注册"保存整页""保存图片到 Ariadne"入口。</td></tr>
           <tr><td><code>alarms</code></td><td>Service Worker 后台调度：AI 队列唤醒、回收站定期清理、队列恢复。</td></tr>
-          <tr><td><code>downloads</code></td><td>将图片写入本地下载目录（用户通过"导出至下载文件夹"触发）。</td></tr>
-          <tr><td><code>notifications</code></td><td>启动提醒、待处理 AI 任务通知。<strong>首次运行时需用户显式批准</strong>（Chrome MV3 要求）。</td></tr>
+          <tr><td><code>downloads</code></td><td>将您主动导出的 Markdown 与图片写入本地下载目录。</td></tr>
+          <tr><td><code>notifications</code></td><td>启动提醒与待处理 AI 任务的系统通知（可在浏览器设置中随时关闭）。</td></tr>
           <tr><td><code>&lt;all_urls&gt;</code>（host_permissions）</td><td>核心功能：支持用户在任意网页上保存摘录与整页。</td></tr>
         </tbody>
       </table>
@@ -210,12 +210,12 @@
           <tr><th>Permission</th><th>Use</th></tr>
         </thead>
         <tbody>
-          <tr><td><code>storage</code></td><td>Persist settings and local state mirror (ADR-010 dual track); also stores the AES-GCM key-derivation salt for AI credentials.</td></tr>
+          <tr><td><code>storage</code></td><td>Persist settings and local state mirror; also stores the AES-GCM key-derivation salt for AI credentials.</td></tr>
           <tr><td><code>sidePanel</code></td><td>Provides the side-panel page for the knowledge library (saved cards and AI results); disables the default behavior of opening the side panel when the toolbar icon is clicked.</td></tr>
           <tr><td><code>contextMenus</code></td><td>Register "Save Full Page" and "Save Image to Ariadne" entries in Chrome's right-click menu.</td></tr>
           <tr><td><code>alarms</code></td><td>Service Worker background scheduling: AI queue wake-up, recycle purge, queue recovery.</td></tr>
-          <tr><td><code>downloads</code></td><td>Write images to the local downloads directory via the user-triggered "Export to Downloads Folder" flow.</td></tr>
-          <tr><td><code>notifications</code></td><td>Startup reminders and pending AI-task notifications. <strong>Requires explicit user approval on first run</strong> (Chrome MV3 requirement).</td></tr>
+          <tr><td><code>downloads</code></td><td>Write Markdown files and images you explicitly export to the local downloads directory.</td></tr>
+          <tr><td><code>notifications</code></td><td>Startup reminders and pending AI-task notifications (can be disabled anytime in browser settings).</td></tr>
           <tr><td><code>&lt;all_urls&gt;</code> (host_permissions)</td><td>Core feature: allow saving selections and full pages on any website.</td></tr>
         </tbody>
       </table>
