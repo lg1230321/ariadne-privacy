@@ -128,6 +128,8 @@
         <li><span class="badge">Resynthesize</span> manually trigger a full card resynthesis</li>
       </ul>
       <p><strong>AI provider</strong>: AI processing uses DeepSeek (<code>https://api.deepseek.com</code>) exclusively. Content is sent directly from your browser to that endpoint only when you explicitly trigger Smart or Deep processing, and never passes through an Ariadne server. If you configure a custom endpoint in Settings, content will be sent to that endpoint instead &mdash; please verify its trustworthiness yourself. Other providers will be evaluated for later releases.</p>
+      <p><strong>API Key security</strong>: Keys are encrypted with AES-GCM 256, stored locally in IndexedDB, and decrypted only inside the Service Worker. They are never logged, never sent to any third party, and never leave your browser process.</p>
+      <p class="meta">Your AI service provider may have its own privacy policy. We recommend reviewing it before use.</p>
     </section>
 
     <!-- 数据披露矩阵 -->
