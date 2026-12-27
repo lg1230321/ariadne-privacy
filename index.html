@@ -114,7 +114,7 @@
         <li><span class="badge">摘录升级</span> 已有摘录从 Quick 升级为 Smart/Deep</li>
         <li><span class="badge">重新 AI 整理</span> 手动触发卡片综合整理</li>
       </ul>
-      <p><strong>AI 服务商</strong>：AI 整理固定使用 DeepSeek（<code>https://api.deepseek.com</code>）；其他服务商将在后续版本开放。</p>
+      <p><strong>AI 服务商</strong>：AI 整理固定使用 DeepSeek（<code>https://api.deepseek.com</code>），仅在你主动触发智能整理或深度分析时，将你选中的文本或页面正文直接从浏览器发送至该地址，不经过 Ariadne 服务器。若你在设置中填写了自定义端点，内容将发送至该端点，请自行确认其可信度。其他服务商将在后续版本评估开放。</p>
       <p><strong>API Key 安全</strong>：API Key 以 AES-GCM 256 加密后存储在本地 IndexedDB，仅在 Service Worker 内使用，绝不写入日志、发送给任何第三方、或离开您的浏览器进程。</p>
       <p class="meta">您的 AI 服务商可能有自己的隐私政策。建议您在使用前阅读所选服务商的隐私条款。</p>
     </section>
@@ -127,9 +127,7 @@
         <li><span class="badge">Upgrade</span> promote an existing Quick capture to Smart/Deep</li>
         <li><span class="badge">Resynthesize</span> manually trigger a full card resynthesis</li>
       </ul>
-      <p><strong>AI provider</strong>: AI processing uses DeepSeek (<code>https://api.deepseek.com</code>) exclusively; other providers will open in later releases.</p>
-      <p><strong>API Key security</strong>: Keys are encrypted with AES-GCM 256, stored locally in IndexedDB, and decrypted only inside the Service Worker. They are never logged, never sent to any third party, and never leave your browser process.</p>
-      <p class="meta">Your AI service provider may have its own privacy policy. We recommend reviewing it before use.</p>
+      <p><strong>AI provider</strong>: AI processing uses DeepSeek (<code>https://api.deepseek.com</code>) exclusively. Content is sent directly from your browser to that endpoint only when you explicitly trigger Smart or Deep processing, and never passes through an Ariadne server. If you configure a custom endpoint in Settings, content will be sent to that endpoint instead &mdash; please verify its trustworthiness yourself. Other providers will be evaluated for later releases.</p>
     </section>
 
     <!-- 数据披露矩阵 -->
